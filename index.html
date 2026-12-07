@@ -244,7 +244,9 @@ function moonDayFor(dateMidnight){ // civil date -> {month, day, start, len}
   const startOf=k=>new Date(a0.getTime()+Math.floor(k*SYN+1e-9)*DAY);
   while(startOf(k+1)<=dateMidnight) k++;
   while(startOf(k)>dateMidnight) k--;
-  const start=startOf(k), next=startOf(k+1);
+  const start=startOf(k); let next=startOf(k+1);
+  // a sighting correction that starts the next month early cuts this month short
+  const na=anchors.map(x=>parseISO(x.date)).filter(t=>t>start&&t<next).sort((x,y)=>x-y)[0]; if(na) next=na;
   // month numbering: count forward, wrap after 12 unless a 13th month is declared
   let m=a.month;
   for(let i=0;i<Math.abs(k);i++){
